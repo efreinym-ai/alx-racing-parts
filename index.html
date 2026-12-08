@@ -391,6 +391,7 @@ html{scroll-padding-top:130px}
 @media(max-width:860px){.hd2{display:none}.hd{flex-wrap:wrap;padding-block:8px}.hs1{order:5;flex-basis:100%}.hwa{display:none}.ppg{grid-template-columns:minmax(0,1fr)}.ppi{position:relative;top:0}.ftc{grid-template-columns:1fr 1fr}.mmi{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.hl4{grid-template-columns:1fr}.qbtn{display:inline-flex!important;margin-left:auto}.ftc{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="tienda.css?v=1">
 </head>
 <body>
 <div class="bar">Cotiza tu pieza por WhatsApp: <a href="https://wa.me/18299011696" target="_blank" rel="noopener">829-901-1696</a> · Av. Las Palmas #44, Herrera</div>
@@ -403,7 +404,8 @@ html{scroll-padding-top:130px}
     </a>
     <button class="veh" id="hveh" type="button"><small>Compras para</small><b id="hvehT">Elige tu carro</b></button>
     <form class="hs1" id="hsf" role="search"><input type="search" id="hq" placeholder="Buscar piezas, marcas o modelos" aria-label="Buscar en la tienda"><button type="submit">Buscar</button></form>
-    <button class="qbtn" id="qbtn" type="button" aria-label="Abrir mi cotización">Cotización <span id="qn">0</span></button>
+    <button class="acct" id="acct" type="button" aria-label="Mi cuenta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="acctT">Entrar</span></button>
+    <button class="qbtn" id="qbtn" type="button" aria-label="Abrir mi carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h7.7a2 2 0 002-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>Carrito <span id="qn">0</span></button>
     <a class="btn w hwa" href="https://wa.me/18299011696?text=Hola%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener">WhatsApp</a>
   </div>
   <div class="hd2"><div class="wrap hd2i">
@@ -665,14 +667,39 @@ html{scroll-padding-top:130px}
 <div class="qd" id="qd" hidden>
   <div class="qbk" data-close></div>
   <aside class="qp" role="dialog" aria-modal="true" aria-labelledby="qt">
-    <div class="qh"><h2 id="qt">Mi cotización</h2><button class="qx" type="button" data-close aria-label="Cerrar">×</button></div>
-    <ul class="ql" id="ql"></ul>
-    <div class="qf">
-      <label for="qnote" style="font-size:14px;font-weight:600;color:var(--mut)">Nota para el vendedor (opcional)</label>
-      <textarea id="qnote" placeholder="Ej. Lo quiero instalado, ¿tienen disponible?"></textarea>
-      <a class="btn w" id="qsend" href="https://wa.me/18299011696" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><use href="#wa"/></svg>Enviar lista por WhatsApp</a>
-      <button class="lnk" id="qclr" type="button">Vaciar lista</button>
+    <div class="qh"><button class="qx qb" id="qback" type="button" hidden aria-label="Volver al carrito">←</button><h2 id="qt">Mi carrito</h2><button class="qx" type="button" data-close aria-label="Cerrar">×</button></div>
+    <div id="qs1" class="qsv">
+      <ul class="ql" id="ql"></ul>
+      <div class="qf">
+        <div class="qsum" id="qsum"></div>
+        <button class="btn r" id="qgo" type="button">Hacer pedido</button>
+        <a class="btn w" id="qsend" href="https://wa.me/18299011696" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><use href="#wa"/></svg>Solo cotizar por WhatsApp</a>
+        <button class="lnk" id="qclr" type="button">Vaciar carrito</button>
+      </div>
     </div>
+    <form id="qs2" class="qsv co" hidden novalidate>
+      <p class="cohint" id="cohint"></p>
+      <label>Nombre completo<input id="coN" required autocomplete="name" maxlength="120"></label>
+      <label>Teléfono o WhatsApp<input id="coT" type="tel" required autocomplete="tel" maxlength="30" placeholder="829-000-0000"></label>
+      <label>Correo (opcional)<input id="coE" type="email" autocomplete="email" maxlength="160"></label>
+      <fieldset><legend>Entrega</legend>
+        <label class="rad"><input type="radio" name="ent" value="tienda" checked><span>Recoger en la tienda<small>Av. Las Palmas #44, Herrera</small></span></label>
+        <label class="rad"><input type="radio" name="ent" value="envio"><span>Envío a domicilio<small>El costo depende de la zona</small></span></label>
+        <label class="rad"><input type="radio" name="ent" value="instalacion"><span>Instalación en el taller<small>Coordinamos la cita contigo</small></span></label>
+      </fieldset>
+      <label id="coDirL" hidden>Dirección de entrega<textarea id="coD" maxlength="400" placeholder="Sector, calle, número y referencia"></textarea></label>
+      <fieldset><legend>Forma de pago</legend>
+        <label class="rad"><input type="radio" name="pag" value="transferencia" checked><span>Transferencia bancaria<small>Te enviamos los datos por WhatsApp</small></span></label>
+        <label class="rad"><input type="radio" name="pag" value="tienda"><span>Efectivo o tarjeta en la tienda</span></label>
+        <label class="rad"><input type="radio" name="pag" value="contraentrega"><span>Pago contra entrega</span></label>
+      </fieldset>
+      <label>Nota para el vendedor (opcional)<textarea id="qnote" maxlength="1000" placeholder="Ej. Lo quiero en acabado mate"></textarea></label>
+      <div class="qsum" id="qsum2"></div>
+      <div id="comsg"></div>
+      <button class="btn r" type="submit" id="coBtn">Confirmar pedido</button>
+      <small class="cofine">No se cobra nada en línea. Te escribimos por WhatsApp para confirmar compatibilidad, precio final y entrega.</small>
+    </form>
+    <div id="qs3" class="qsv qdone" hidden></div>
   </aside>
 </div>
 <div class="pp" id="pp" hidden role="dialog" aria-modal="true" aria-labelledby="ppt"></div>
@@ -681,7 +708,7 @@ html{scroll-padding-top:130px}
   <div class="qvb" role="dialog" aria-modal="true" aria-labelledby="qvt" id="qvb"></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<div class="mb"><button class="btn o" id="mq" type="button">Cotización <span id="mqn">0</span></button><a class="btn w" href="https://wa.me/18299011696?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="mb"><button class="btn o" id="mq" type="button">Carrito <span id="mqn">0</span></button><a class="btn w" href="https://wa.me/18299011696?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp</a></div>
 
 <button class="top" id="top" type="button" aria-label="Volver arriba">↑</button>
 <a class="fab" href="https://wa.me/18299011696?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 829-901-1696">
@@ -745,7 +772,7 @@ function render(){
   $("cnt").textContent=L.length+(L.length===1?" producto":" productos");
   $("grid").innerHTML=L.length?L.map(({p,i})=>{
     const msg=encodeURIComponent(`Hola, quiero cotizar: ${p[0]} para ${p[2]} ${p[3]}`);
-    return `<article class="p rv in"><div class="ph" data-qv="${i}" role="button" tabindex="0" aria-label="Vista rápida de ${esc(p[0])}">${(p[5]||IMG[p[1]])?`<img src="${p[5]||IMG[p[1]]}" alt="${esc(p[0])}" loading="lazy">`:art(p[1],"p"+i)}${p[4]?`<span class="tag">${esc(p[4])}</span>`:""}</div><div class="pb"><small>${esc(p[2])} · ${esc(TYPES[p[1]])}</small><h3>${esc(p[0])}</h3><span class="fit">${esc(p[3])}</span><span class="pr">${esc(price(p))}</span><div class="row"><a class="btn w" href="${WA+msg}" target="_blank" rel="noopener">Cotizar</a><button class="btn o add${inQ(p[0]+"|"+p[2]+" "+p[3])?" done":""}" type="button" data-add="${i}" aria-label="Agregar ${esc(p[0])} a mi cotización">${inQ(p[0]+"|"+p[2]+" "+p[3])?"✓":"+"}</button></div></div></article>`}).join("")
+    return `<article class="p rv in"><div class="ph" data-qv="${i}" role="button" tabindex="0" aria-label="Vista rápida de ${esc(p[0])}">${(p[5]||IMG[p[1]])?`<img src="${p[5]||IMG[p[1]]}" alt="${esc(p[0])}" loading="lazy">`:art(p[1],"p"+i)}${p[4]?`<span class="tag">${esc(p[4])}</span>`:""}</div><div class="pb"><small>${esc(p[2])} · ${esc(TYPES[p[1]])}</small><h3>${esc(p[0])}</h3>${window.ALXstars?window.ALXstars(p):""}<span class="fit">${esc(p[3])}</span><span class="pr">${esc(price(p))}</span><div class="row"><a class="btn w" href="${WA+msg}" target="_blank" rel="noopener">Cotizar</a><button class="btn o add${inQ(p[0]+"|"+p[2]+" "+p[3])?" done":""}" type="button" data-add="${i}" aria-label="Agregar ${esc(p[0])} a mi cotización">${inQ(p[0]+"|"+p[2]+" "+p[3])?"✓":"+"}</button></div></div></article>`}).join("")
   :`<div class="empty">No hay piezas con esos filtros. <a href="${WA}${encodeURIComponent("Hola, busco una pieza que no vi en el catálogo")}" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>, la conseguimos.</div>`;
   document.querySelectorAll(".cat").forEach(c=>c.classList.toggle("on",st.type.size===1&&st.type.has(c.dataset.t)));
   document.querySelectorAll('#filters input[type=checkbox]').forEach(c=>c.checked=st[c.name].has(c.value));
@@ -784,29 +811,68 @@ $("fFin").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)r
   fUpd()});
 $("fAdd").addEventListener("click",()=>{const x=fTxt();addQ({n:`${x.t} (${x.fin})`,v:x.v})});
 $("fSee").addEventListener("click",()=>{const mk=$("fMake").value;st.type=new Set([$("fType").value]);st.make=new Set(MARCAS.includes(mk)?[mk]:[]);render();$("catalogo").scrollIntoView()});
-/* ---- lista de cotización ---- */
+/* ---- carrito ---- */
 let Q=store.get("alx_quote",[]);if(!Array.isArray(Q))Q=[];
+Q=Q.filter(q=>q&&q.n).map(q=>({n:String(q.n),v:String(q.v||""),q:Math.min(20,Math.max(1,+q.q||1)),pr:q.pr==null||q.pr===""||isNaN(+q.pr)?null:+q.pr,id:q.id||"",img:q.img||""}));
+const money=v=>"RD$ "+Number(v).toLocaleString("es-DO",{maximumFractionDigits:2});
 function inQ(key){return Q.some(q=>q.n+"|"+q.v===key)}
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2200)}
+const qCount=()=>Q.reduce((a,q)=>a+q.q,0),qTotal=()=>Q.reduce((a,q)=>a+(q.pr!=null?q.pr*q.q:0),0),qPend=()=>Q.some(q=>q.pr==null);
+function itemOf(p,n){return {n:p[0],v:`${p[2]} ${p[3]}`.trim(),q:n||1,pr:p[7]==null||p[7]===""?null:+p[7],id:p[8]||"",img:p[5]||IMG[p[1]]||""}}
+function sumH(){const t=qTotal();return `<div><span>Subtotal (${qCount()} ${qCount()===1?"pieza":"piezas"})</span><b>${t?money(t):"Por confirmar"}</b></div>${qPend()?`<small>${t?"Más las piezas con precio por confirmar.":"Te confirmamos el precio por WhatsApp."}</small>`:""}<small>Envío e instalación se coordinan contigo.</small>`}
 function renderQ(){
-  [$("qn"),$("mqn")].forEach(s=>{s.textContent=Q.length;s.classList.add("pop");setTimeout(()=>s.classList.remove("pop"),250)});
-  $("ql").innerHTML=Q.length?Q.map((q,i)=>`<li><div><b>${esc(q.n)}</b><small>${esc(q.v)}</small></div><button type="button" data-r="${i}" aria-label="Quitar ${esc(q.n)}">×</button></li>`).join(""):`<li class="qe">Tu lista está vacía. Agrega piezas con el botón + del catálogo o desde “Encuentra tu pieza”.</li>`;
-  const note=$("qnote").value.trim();
-  const msg="Hola, quiero cotizar estas piezas:\n"+Q.map((q,i)=>`${i+1}. ${q.n} – ${q.v}`).join("\n")+(note?"\n\nNota: "+note:"");
+  const n=qCount();[$("qn"),$("mqn")].forEach(s=>{s.textContent=n;s.classList.add("pop");setTimeout(()=>s.classList.remove("pop"),250)});
+  $("ql").innerHTML=Q.length?Q.map((q,i)=>`<li class="ci2">${q.img?`<img src="${esc(q.img)}" alt="">`:`<span class="nim"></span>`}<div class="cinf"><b>${esc(q.n)}</b><small>${esc(q.v)}</small><div class="cq"><div class="qty sm"><button type="button" data-qi="${i}" data-dq="-1" aria-label="Menos">−</button><span>${q.q}</span><button type="button" data-qi="${i}" data-dq="1" aria-label="Más">+</button></div><span class="cpr">${q.pr!=null?money(q.pr*q.q):"Precio por confirmar"}</span></div></div><button class="crm" type="button" data-r="${i}" aria-label="Quitar ${esc(q.n)}">×</button></li>`).join(""):`<li class="qe">Tu carrito está vacío. Agrega piezas con el botón + del catálogo o desde “Encuentra tu pieza”.</li>`;
+  $("qsum").innerHTML=Q.length?sumH():"";$("qsum").hidden=!Q.length;$("qgo").disabled=!Q.length;$("qsum2").innerHTML=Q.length?sumH():"";
+  const msg="Hola, quiero cotizar estas piezas:\n"+Q.map((q,i)=>`${i+1}. ${q.n} – ${q.v}${q.q>1?" (x"+q.q+")":""}`).join("\n");
   $("qsend").href=WA+encodeURIComponent(Q.length?msg:"Hola, quiero cotizar una pieza");
   store.set("alx_quote",Q);
 }
-function addQ(item){if(inQ(item.n+"|"+item.v)){toast("Ya está en tu lista");return}Q.push(item);renderQ();toast("Agregado a tu cotización ✓");render()}
-$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const p=P[+b.dataset.add];addQ({n:p[0],v:`${p[2]} ${p[3]}`})});
-$("ql").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;Q.splice(+b.dataset.r,1);renderQ();render()});
+function addQ(item){const k=item.n+"|"+item.v,ex=Q.find(q=>q.n+"|"+q.v===k);
+  if(ex){ex.q=Math.min(20,ex.q+(item.q||1));if(ex.pr==null&&item.pr!=null)ex.pr=item.pr;toast("Cantidad actualizada ✓")}
+  else{Q.push(Object.assign({q:1,pr:null,id:"",img:""},item));toast("Agregado al carrito ✓")}
+  renderQ();render();window.ALXfly&&window.ALXfly(item.img)}
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;addQ(itemOf(P[+b.dataset.add]))});
+$("ql").addEventListener("click",e=>{const r=e.target.closest("[data-r]");if(r){Q.splice(+r.dataset.r,1);renderQ();render();return}
+  const d=e.target.closest("[data-dq]");if(d){const q=Q[+d.dataset.qi];q.q=Math.max(1,Math.min(20,q.q+ +d.dataset.dq));renderQ()}});
 $("qclr").addEventListener("click",()=>{Q=[];renderQ();render()});
-$("qnote").addEventListener("input",renderQ);
 const qd=$("qd");let lastF=null;
-const openQ=()=>{lastF=document.activeElement;qd.hidden=false;qd.querySelector(".qx").focus()};
+function qView(n){[1,2,3].forEach(k=>$("qs"+k).hidden=k!==n);$("qback").hidden=n!==2;$("qt").textContent=n===1?"Mi carrito":n===2?"Datos del pedido":"Pedido recibido";qd.querySelector(".qp").scrollTop=0}
+const openQ=()=>{lastF=document.activeElement;if(!$("qs3").hidden)qView(1);qd.hidden=false;qd.querySelector(".qx:not(.qb)").focus()};
 const closeQ=()=>{qd.hidden=true;lastF&&lastF.focus&&lastF.focus()};
 $("qbtn").addEventListener("click",openQ);$("mq").addEventListener("click",openQ);
 qd.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeQ()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!qd.hidden)closeQ()});
+$("qgo").addEventListener("click",()=>{if(!Q.length)return;const A=window.ALXauth||{},u=A.user,m=(u&&u.user_metadata)||{};
+  if(u){if(!$("coN").value)$("coN").value=m.nombre||"";if(!$("coT").value)$("coT").value=m.telefono||"";if(!$("coE").value)$("coE").value=u.email||""}
+  $("cohint").innerHTML=u?`Pedido a nombre de tu cuenta <b>${esc(u.email)}</b>. Lo verás en “Mi cuenta”.`:`¿Tienes cuenta? <button type="button" class="lnk" data-acct>Entra</button> para ver tus pedidos luego. También puedes pedir sin cuenta.`;
+  $("comsg").innerHTML="";qView(2);$("coN").focus()});
+$("qback").addEventListener("click",()=>qView(1));
+$("qs2").addEventListener("change",e=>{if(e.target.name==="ent")$("coDirL").hidden=e.target.value!=="envio"});
+$("qs2").addEventListener("submit",async e=>{e.preventDefault();
+  const err=t=>{$("comsg").innerHTML=`<div class="msg e">${esc(t)}</div>`};
+  const nm=$("coN").value.trim(),tl=$("coT").value.trim(),em=$("coE").value.trim(),ent=$("qs2").ent.value,pag=$("qs2").pag.value,dir=$("coD").value.trim(),note=$("qnote").value.trim();
+  if(!Q.length){qView(1);return}
+  if(nm.length<2){err("Escribe tu nombre.");$("coN").focus();return}
+  if(tl.replace(/\D/g,"").length<7){err("Escribe un teléfono válido para contactarte.");$("coT").focus();return}
+  if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err("Revisa el correo.");$("coE").focus();return}
+  if(ent==="envio"&&dir.length<5){err("Escribe la dirección de entrega.");$("coD").focus();return}
+  const A=window.ALXauth||{},C=window.ALX_CONFIG||{};
+  const code="ALX-"+Date.now().toString(36).toUpperCase().slice(-6);
+  const items=Q.map(q=>({n:q.n,v:q.v,q:q.q,pr:q.pr,id:q.id})),total=qTotal(),pend=qPend();
+  const EN={tienda:"Recoger en la tienda",envio:"Envío a domicilio",instalacion:"Instalación en el taller"},PG={transferencia:"Transferencia bancaria",tienda:"Efectivo o tarjeta en la tienda",contraentrega:"Pago contra entrega"};
+  const row={codigo:code,user_id:A.user?A.user.id:null,nombre:nm,telefono:tl,correo:em||(A.user?A.user.email:null),entrega:ent,direccion:dir||null,pago:pag,items,total:total||null,nota:note||null};
+  $("coBtn").disabled=true;$("coBtn").textContent="Enviando pedido...";let saved=false;
+  if(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY){try{const r=await fetch(C.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/pedidos",{method:"POST",headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:"Bearer "+(A.token||C.SUPABASE_ANON_KEY),"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});saved=r.ok}catch(_){}}
+  $("coBtn").disabled=false;$("coBtn").textContent="Confirmar pedido";
+  const msg=`Hola, hice el pedido ${code} en la web:\n`+items.map((q,i)=>`${i+1}. ${q.n} – ${q.v} (x${q.q})${q.pr!=null?" – "+money(q.pr*q.q):" – precio por confirmar"}`).join("\n")+`\n\nTotal: ${total?money(total):"por confirmar"}${pend&&total?" + piezas por confirmar":""}\nEntrega: ${EN[ent]}${dir?" – "+dir:""}\nPago: ${PG[pag]}\nNombre: ${nm}\nTeléfono: ${tl}`+(note?`\nNota: ${note}`:"");
+  $("qs3").innerHTML=`<div class="okc"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="4"/><path d="M19 33l9 9 17-19" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3>${saved?"¡Pedido recibido!":"Falta un paso"}</h3><p class="code">Pedido <b>${code}</b></p>
+    <p>${saved?"Ya tenemos tu pedido. Te escribiremos pronto para confirmar precio, compatibilidad y entrega. Para ir más rápido, envíanoslo también por WhatsApp.":"No pudimos guardar el pedido en línea. Envíalo por WhatsApp y lo atendemos enseguida."}</p>
+    <a class="btn w" target="_blank" rel="noopener" href="${WA+encodeURIComponent(msg)}"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><use href="#wa"/></svg>Enviar pedido por WhatsApp</a>
+    <button class="btn o" type="button" data-close>Seguir comprando</button>`;
+  if(saved){Q=[];renderQ();render();$("qnote").value="";$("coD").value=""}
+  qView(3)});
 fUpd();renderQ();
 /* ---- v6 ---- */
 const DESC={capo:"Reduce peso en la parte delantera y le da al carro un look de competencia.",baul:"Tapa de baúl liviana que mantiene el ajuste original de fábrica.",spoiler:"Agrega carga aerodinámica y estilo deportivo a la parte trasera.",retro:"Cubiertas que se colocan sobre los retrovisores originales para un detalle premium.",escape:"Puntas, difusores y labios que completan el look agresivo.",guard:"Paneles y guardalodos que aligeran y ventilan la carrocería.",motor:"Piezas para el compartimiento del motor que se ven tan bien como funcionan.",interior:"Detalles en carbono para consola, volante y paneles interiores."};
@@ -837,7 +903,7 @@ const qv=$("qv");let qvLast=null;
 function openQV(i){const p=P[i];qvLast=document.activeElement;const img=p[5]||IMG[p[1]];const key=p[0]+"|"+p[2]+" "+p[3];
   $("qvb").innerHTML=`<img src="${img}" alt="${esc(p[0])}"><div class="qvc"><small style="color:var(--red2);font-weight:700;text-transform:uppercase;font-size:13px">${esc(p[2])} · ${esc(TYPES[p[1]])}</small><h3 id="qvt">${esc(p[0])}</h3><span class="fit">Compatible: ${esc(p[2])} ${esc(p[3])}</span><p style="margin:0;color:var(--mut)">${esc(p[6]||DESC[p[1]])}</p><ul><li>Fibra de carbono real</li><li>Acabado twill, plain o forjado; brillante o mate</li><li>Compatibilidad confirmada antes de vender</li></ul><span class="pr" style="font:700 20px 'Barlow Condensed';color:var(--red2)">${esc(price(p))}</span><div class="cta"><a class="btn w" target="_blank" rel="noopener" href="${WA+encodeURIComponent("Hola, quiero cotizar: "+p[0]+" para "+p[2]+" "+p[3])}">Cotizar por WhatsApp</a><button class="btn o" type="button" id="qvAdd">${inQ(key)?"✓ En tu lista":"+ Agregar a mi lista"}</button></div></div><button class="qx" type="button" data-qclose aria-label="Cerrar">×</button>`;
   qv.hidden=false;qv.querySelector(".qx").focus();
-  $("qvAdd").addEventListener("click",()=>{addQ({n:p[0],v:p[2]+" "+p[3]});$("qvAdd").textContent="✓ En tu lista"});}
+  $("qvAdd").addEventListener("click",()=>{addQ(itemOf(p));$("qvAdd").textContent="✓ En tu carrito"});}
 const closeQV=()=>{qv.hidden=true;qvLast&&qvLast.focus&&qvLast.focus()};
 $("grid").addEventListener("click",e=>{const d=e.target.closest("[data-qv]");if(d)openQV(+d.dataset.qv)});
 $("grid").addEventListener("keydown",e=>{const d=e.target.closest("[data-qv]");if(d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openQV(+d.dataset.qv)}});
@@ -857,7 +923,7 @@ function buildFilters(){
   .then(r=>r.ok?r.json():Promise.reject(r.status)).then(rows=>{
     if(!Array.isArray(rows)||!rows.length)return;
     P.length=0;
-    rows.forEach(r=>{const t=TYPES[r.tipo]?r.tipo:"guard";P.push([String(r.nombre||""),t,String(r.marca||"Universal"),String(r.modelo||""),String(r.etiqueta||""),r.imagen_url?String(r.imagen_url):"",String(r.descripcion||""),r.precio])});
+    rows.forEach(r=>{const t=TYPES[r.tipo]?r.tipo:"guard";P.push([String(r.nombre||""),t,String(r.marca||"Universal"),String(r.modelo||""),String(r.etiqueta||""),r.imagen_url?String(r.imagen_url):"",String(r.descripcion||""),r.precio,String(r.id||"")])});
     st.type.clear();st.make.clear();buildFilters();render();
     const n=$("cnote");if(n)n.remove();
   }).catch(()=>{});
@@ -875,11 +941,11 @@ $("hveh").addEventListener("click",()=>{$("encuentra").scrollIntoView();setTimeo
 function hveh(){const c=store.get("alx_car",null);$("hvehT").textContent=c&&c.mk&&c.mk!=="Otra marca"?`${c.mk} ${c.md} ${c.yr}`:"Elige tu carro"}
 ["fMake","fModel","fYear"].forEach(id=>$(id).addEventListener("change",hveh));
 /* novedades */
-function card(p,i){const key=p[0]+"|"+p[2]+" "+p[3];return `<article class="p"><div class="ph" data-qv="${i}" role="button" tabindex="0" aria-label="Ver ${esc(p[0])}">${(p[5]||IMG[p[1]])?`<img src="${esc(p[5]||IMG[p[1]])}" alt="${esc(p[0])}" loading="lazy">`:""}${p[4]?`<span class="tag">${esc(p[4])}</span>`:""}</div><div class="pb"><small>${esc(p[2])} · ${esc(TYPES[p[1]])}</small><h3>${esc(p[0])}</h3><span class="fit">${esc(p[3])}</span><span class="pr">${esc(price(p))}</span><div class="row"><button class="btn w" type="button" data-qv="${i}">Ver pieza</button><button class="btn o add${inQ(key)?" done":""}" type="button" data-add="${i}" aria-label="Agregar ${esc(p[0])} a mi cotización">${inQ(key)?"✓":"+"}</button></div></div></article>`}
+function card(p,i){const key=p[0]+"|"+p[2]+" "+p[3];return `<article class="p"><div class="ph" data-qv="${i}" role="button" tabindex="0" aria-label="Ver ${esc(p[0])}">${(p[5]||IMG[p[1]])?`<img src="${esc(p[5]||IMG[p[1]])}" alt="${esc(p[0])}" loading="lazy">`:""}${p[4]?`<span class="tag">${esc(p[4])}</span>`:""}</div><div class="pb"><small>${esc(p[2])} · ${esc(TYPES[p[1]])}</small><h3>${esc(p[0])}</h3>${window.ALXstars?window.ALXstars(p):""}<span class="fit">${esc(p[3])}</span><span class="pr">${esc(price(p))}</span><div class="row"><button class="btn w" type="button" data-qv="${i}">Ver pieza</button><button class="btn o add${inQ(key)?" done":""}" type="button" data-add="${i}" aria-label="Agregar ${esc(p[0])} a mi cotización">${inQ(key)?"✓":"+"}</button></div></div></article>`}
 function drawNov(){const L=P.map((p,i)=>({p,i}));const n=L.filter(x=>/nuevo/i.test(x.p[4]));const pick=(n.length>=4?n:L).slice(0,10);$("nov").innerHTML=pick.map(x=>card(x.p,x.i)).join("")}
 $("np").addEventListener("click",()=>$("nov").scrollBy({left:-$("nov").clientWidth*.8,behavior:"smooth"}));
 $("nn").addEventListener("click",()=>$("nov").scrollBy({left:$("nov").clientWidth*.8,behavior:"smooth"}));
-$("nov").addEventListener("click",e=>{const a=e.target.closest("[data-add]");if(a){const p=P[+a.dataset.add];addQ({n:p[0],v:`${p[2]} ${p[3]}`});drawNov();return}const d=e.target.closest("[data-qv]");if(d)location.hash="producto-"+d.dataset.qv});
+$("nov").addEventListener("click",e=>{const a=e.target.closest("[data-add]");if(a){addQ(itemOf(P[+a.dataset.add]));drawNov();return}const d=e.target.closest("[data-qv]");if(d)location.hash="producto-"+d.dataset.qv});
 /* ficha de producto */
 const pp=$("pp");let ppq=1,ppLast=null;
 function hl(p){const H={capo:"Más liviano que el capó de fábrica",baul:"Instalación con los anclajes originales",spoiler:"Mejora la carga aerodinámica",retro:"Se instala sobre el retrovisor original",escape:"Look agresivo y deportivo",guard:"Aligera y ventila la carrocería",motor:"Acabado premium para el motor",interior:"Detalle de lujo en el interior"};return ["Fibra de carbono real","Compatible con "+(p[2]+" "+p[3]).trim(),H[p[1]],"Barniz con protección UV"]}
@@ -893,8 +959,8 @@ function openPP(i){const p=P[i];if(!p)return;ppLast=ppLast||document.activeEleme
   <ul class="hl4">${hl(p).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
   <div class="ppp">${esc(price(p))}</div>
   <div class="compat ${has?(ok?"ok":"no"):""}">${has?(ok?`✓ Compatible con tu ${esc(car.mk+" "+car.md+" "+car.yr)}`:`Esta pieza es para ${esc((p[2]+" "+p[3]).trim())}. Te confirmamos si sirve para tu ${esc(car.mk+" "+car.md)}.`):"Elige tu vehículo para verificar la compatibilidad."}<button type="button" data-ppveh>${has?"Cambiar":"Elegir"}</button></div>
-  <div class="stock ${out?"no":"ok"}">${out?"● Agotado: pregunta por la próxima llegada":"● Disponible para cotizar"}</div>
-  <div class="buy"><div class="qty"><button type="button" data-qd="-1" aria-label="Menos">−</button><span id="ppqn">1</span><button type="button" data-qd="1" aria-label="Más">+</button></div><button class="btn r" type="button" id="ppAdd">Agregar a cotización</button></div>
+  <div class="stock ${out?"no":"ok"}">${out?"● Agotado: pregunta por la próxima llegada":"● Disponible"}</div>
+  <div class="buy"><div class="qty"><button type="button" data-qd="-1" aria-label="Menos">−</button><span id="ppqn">1</span><button type="button" data-qd="1" aria-label="Más">+</button></div><button class="btn r" type="button" id="ppAdd">Agregar al carrito</button></div>
   <a class="btn w" id="ppWa" target="_blank" rel="noopener" href="#"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
   <div class="guar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Confirmamos la compatibilidad contigo antes de vender.</div>
   <div class="tabs"><div role="tablist"><button role="tab" aria-selected="true" data-tb="0">Descripción</button><button role="tab" aria-selected="false" data-tb="1">Compatibilidad</button><button role="tab" aria-selected="false" data-tb="2">Cuidado</button></div>
@@ -905,16 +971,17 @@ Modelo y años: ${esc(p[3]||"Consultar")}
 Aplica cera o sellador con protección UV cada pocos meses.
 Evita químicos abrasivos y cepillos duros.</div></div>
   </div></div>
+  <section class="prev" id="ppRev" aria-label="Opiniones"></section>
   ${rel.length?`<div class="sh" style="margin-top:10px"><div><h2>También te puede gustar</h2></div></div><div class="nov" id="ppRel">${rel.map(o=>card(o.x,o.j)).join("")}</div>`:""}
   <div style="height:40px"></div></div>`;
   const upd=()=>{$("ppqn").textContent=ppq;$("ppWa").href=WA+encodeURIComponent(`Hola, quiero cotizar: ${p[0]} para ${p[2]} ${p[3]}${ppq>1?" (cantidad: "+ppq+")":""}`)};upd();
-  pp.hidden=false;document.body.style.overflow="hidden";pp.scrollTop=0;pp.querySelector(".qx").focus();
+  pp.hidden=false;document.body.style.overflow="hidden";pp.scrollTop=0;pp.querySelector(".qx").focus();window.ALXrev&&window.ALXrev(p,i);window.ALXseen&&window.ALXseen(i);
   pp.onclick=e=>{const q=e.target.closest("[data-qd]");if(q){ppq=Math.max(1,Math.min(20,ppq+ +q.dataset.qd));upd();return}
-    if(e.target.closest("#ppAdd")){addQ({n:p[0]+(ppq>1?` (x${ppq})`:""),v:`${p[2]} ${p[3]}`});$("ppAdd").textContent="✓ En tu cotización";return}
+    if(e.target.closest("#ppAdd")){addQ(itemOf(p,ppq));$("ppAdd").textContent="✓ En tu carrito";return}
     const t=e.target.closest("[data-tb]");if(t){pp.querySelectorAll("[data-tb]").forEach(b=>b.setAttribute("aria-selected",b===t));pp.querySelectorAll("[data-tp]").forEach(d=>d.hidden=d.dataset.tp!==t.dataset.tb);return}
     if(e.target.closest("#ppi")){$("ppi").classList.toggle("zoom");return}
     if(e.target.closest("[data-ppveh]")){closePP("encuentra");return}
-    const a=e.target.closest("[data-add]");if(a){const x=P[+a.dataset.add];addQ({n:x[0],v:`${x[2]} ${x[3]}`});return}
+    const a=e.target.closest("[data-add]");if(a){addQ(itemOf(P[+a.dataset.add]));return}
     const r=e.target.closest("[data-qv]");if(r){location.hash="producto-"+r.dataset.qv;return}
     const c=e.target.closest("[data-ppc]");if(c){e.preventDefault();const t2=c.dataset.ct2;closePP(c.getAttribute("href")?c.getAttribute("href").slice(1):"catalogo");if(t2)goCat(t2)}};
   $("ppi").addEventListener("mousemove",e=>{const im=$("ppi").querySelector("img"),r=$("ppi").getBoundingClientRect();im.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`});
@@ -933,6 +1000,7 @@ catLinks();hveh();drawNov();route();
 if(/github\.io$/.test(location.hostname)){const m=$("map");m.outerHTML='<div class="map"><iframe class="mapf" title="Mapa: Av. Las Palmas #44, Herrera" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+Las+Palmas+44,+Herrera,+Santo+Domingo+Oeste&output=embed"></iframe></div>'}
 render();
 $("yr").textContent=new Date().getFullYear();
+window.ALX={P,TYPES,IMG,esc,$,store,toast,money,price,card,WA,itemOf,addQ,openQ,closeQ,render:()=>render(),drawNov:()=>drawNov()};
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
@@ -954,5 +1022,7 @@ gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")gs(1);if(e.key==="Arr
 render();
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="tienda.js?v=1"></script>
 </body>
 </html>

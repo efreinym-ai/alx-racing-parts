@@ -51,6 +51,23 @@ td img{width:64px;height:48px;object-fit:cover;border-radius:6px;display:block;b
 .empty{padding:40px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px}
 .dlg{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#000b}
 [hidden]{display:none!important}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font:700 20px "Barlow Condensed";padding:10px 16px;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:48px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.bd{background:var(--red);color:#fff;border-radius:11px;min-width:22px;height:22px;display:inline-grid;place-items:center;font:700 13px Barlow;padding:0 6px}
+.ord{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;margin-bottom:12px}
+.ord h3{font-size:24px}.ord .meta{color:var(--mut);font-size:14px}
+.ord ul{margin:0;padding-left:18px;grid-column:1/-1}.ord li{margin:2px 0}
+.ord .info{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 16px;font-size:15px}
+.ord .info b{color:var(--mut);font-weight:600;font-size:13px;display:block;text-transform:uppercase}
+.ord .oa{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ord .oa select{width:auto;min-width:200px}
+.ord .tot{font:700 24px "Barlow Condensed";text-align:right}
+.est{font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px;background:#2a2a30;color:var(--mut)}
+.est.e-nuevo{background:#2b2410;color:#ffd166}.est.e-confirmado,.est.e-listo{background:#10233b;color:#8cc4ff}.est.e-pagado,.est.e-entregado{background:#0f2e1c;color:#7ee2a5}.est.e-cancelado{background:#3a1215;color:#ffb3b5}
+.rvw{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.rvw .stars{color:#ffb400;letter-spacing:2px;font-size:18px}
+.rvw .meta{color:var(--mut);font-size:14px}.rvw p{margin:0}
 .form{width:min(760px,100%);max-height:94vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .form h2{grid-column:1/-1;font-size:28px;text-transform:uppercase}
 .full{grid-column:1/-1}
@@ -67,7 +84,7 @@ td img{width:64px;height:48px;object-fit:cover;border-radius:6px;display:block;b
 </style>
 </head>
 <body>
-<header><div class="wrap hd"><b>ALX <span>RACING PARTS</span></b><small>Panel de productos</small><span class="sp"></span><span id="who" style="color:var(--mut);font-size:14px"></span><button class="btn o" id="out" hidden>Cerrar sesión</button><a class="btn o" href="./">Ver tienda</a></div></header>
+<header><div class="wrap hd"><b>ALX <span>RACING PARTS</span></b><small>Panel de la tienda</small><span class="sp"></span><span id="who" style="color:var(--mut);font-size:14px"></span><button class="btn o" id="out" hidden>Cerrar sesión</button><a class="btn o" href="./">Ver tienda</a></div></header>
 
 <div id="setup" class="setup" hidden>
   <h2 style="font-size:28px">Falta conectar la base de datos</h2>
@@ -93,9 +110,24 @@ td img{width:64px;height:48px;object-fit:cover;border-radius:6px;display:block;b
 </section>
 
 <main class="app wrap" id="app" hidden>
-  <div class="top"><div><h1>Mis productos</h1><p id="cnt"></p></div><button class="btn r" id="new">+ Nuevo producto</button></div>
-  <div class="bar"><input type="search" id="q" placeholder="Buscar producto"></div>
-  <div id="list"></div>
+  <nav class="tabs" role="tablist" aria-label="Secciones del panel">
+    <button role="tab" aria-selected="true" data-tab="prod">Productos</button>
+    <button role="tab" aria-selected="false" data-tab="ped">Pedidos <span class="bd" id="bdPed" hidden></span></button>
+    <button role="tab" aria-selected="false" data-tab="res">Reseñas <span class="bd" id="bdRes" hidden></span></button>
+  </nav>
+  <section id="t-prod">
+    <div class="top"><div><h1>Mis productos</h1><p id="cnt"></p></div><button class="btn r" id="new">+ Nuevo producto</button></div>
+    <div class="bar"><input type="search" id="q" placeholder="Buscar producto"></div>
+    <div id="list"></div>
+  </section>
+  <section id="t-ped" hidden>
+    <div class="top"><div><h1>Pedidos</h1><p id="pcnt"></p></div><div class="bar" style="margin:0"><select id="pf" aria-label="Filtrar por estado"><option value="">Todos los estados</option></select><button class="btn o" id="pref" type="button">Actualizar</button></div></div>
+    <div id="plist"></div>
+  </section>
+  <section id="t-res" hidden>
+    <div class="top"><div><h1>Reseñas</h1><p id="rcnt"></p></div><button class="btn o" id="rref" type="button">Actualizar</button></div>
+    <div id="rlist"></div>
+  </section>
 </main>
 
 <div class="dlg" id="dlg" hidden>
@@ -197,6 +229,48 @@ $("list").addEventListener("click",async e=>{const b=e.target.closest("button");
   if(b.dataset.v){const r=rows.find(x=>x.id===b.dataset.v);const {error}=await sb.from("productos").update({activo:!r.activo}).eq("id",r.id);if(error)toast("No se pudo cambiar");else{toast(r.activo?"Producto oculto":"Producto visible");load()}}
   if(b.dataset.d){if(delId!==b.dataset.d){delId=b.dataset.d;b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{if(delId===b.dataset.d){delId=null;b.textContent="Borrar"}},4000);return}
     const {error}=await sb.from("productos").delete().eq("id",delId);delId=null;if(error)toast("No se pudo borrar");else{toast("Producto borrado");load()}}});
+/* ---- pestañas ---- */
+const ESTADOS={nuevo:"Recibido",confirmado:"Confirmado",pagado:"Pagado",listo:"Listo para entregar",entregado:"Entregado",cancelado:"Cancelado"};
+const ENT={tienda:"Recoger en la tienda",envio:"Envío a domicilio",instalacion:"Instalación en el taller"},PAG={transferencia:"Transferencia bancaria",tienda:"Efectivo o tarjeta en la tienda",contraentrega:"Pago contra entrega"};
+$("pf").innerHTML+=Object.entries(ESTADOS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+let tab="prod",peds=[],ress=[];
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;
+  document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));["prod","ped","res"].forEach(t=>$("t-"+t).hidden=t!==tab);
+  if(tab==="ped")loadPed();if(tab==="res")loadRes()});
+const fdt=d=>new Date(d).toLocaleString("es-DO",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const tel=t=>{const d=String(t||"").replace(/\D/g,"");return d.length===10?"1"+d:d};
+async function loadPed(){$("plist").innerHTML=`<div class="empty">Cargando pedidos...</div>`;
+  const {data,error}=await sb.from("pedidos").select("*").order("creado",{ascending:false}).limit(300);
+  if(error){$("plist").innerHTML=`<div class="empty">No se pudieron cargar los pedidos.</div>`;return}peds=data||[];drawPed()}
+function drawPed(){const f=$("pf").value,L=peds.filter(o=>!f||o.estado===f),nn=peds.filter(o=>o.estado==="nuevo").length;
+  $("bdPed").textContent=nn;$("bdPed").hidden=!nn;$("pcnt").textContent=`${peds.length} pedidos · ${nn} sin atender`;
+  $("plist").innerHTML=L.length?L.map(o=>`<article class="ord"><div><h3>${esc(o.codigo)} <span class="est e-${esc(o.estado)}">${esc(ESTADOS[o.estado]||o.estado)}</span></h3><div class="meta">${fdt(o.creado)}${o.user_id?" · cliente con cuenta":""}</div></div><div class="tot">${o.total?money(o.total):"Por confirmar"}</div>
+    <ul>${(o.items||[]).map(i=>`<li>${esc(i.n)} – ${esc(i.v||"")} <b>x${esc(i.q)}</b>${i.pr!=null?" · "+money(i.pr*i.q):" · precio por confirmar"}</li>`).join("")}</ul>
+    <div class="info"><div><b>Cliente</b>${esc(o.nombre)}</div><div><b>Teléfono</b>${esc(o.telefono)}</div>${o.correo?`<div><b>Correo</b>${esc(o.correo)}</div>`:""}<div><b>Entrega</b>${esc(ENT[o.entrega]||o.entrega)}${o.direccion?" – "+esc(o.direccion):""}</div><div><b>Pago</b>${esc(PAG[o.pago]||o.pago)}</div>${o.nota?`<div><b>Nota</b>${esc(o.nota)}</div>`:""}</div>
+    <div class="oa"><select data-est="${esc(o.id)}" aria-label="Estado del pedido ${esc(o.codigo)}">${Object.entries(ESTADOS).map(([k,v])=>`<option value="${k}"${k===o.estado?" selected":""}>${v}</option>`).join("")}</select>
+    <a class="btn r" target="_blank" rel="noopener" href="https://wa.me/${tel(o.telefono)}?text=${encodeURIComponent(`Hola ${o.nombre.split(" ")[0]}, te escribimos de ALX Racing Parts por tu pedido ${o.codigo}.`)}">Escribir por WhatsApp</a>
+    <button class="btn o" type="button" data-pdel="${esc(o.id)}">Borrar</button></div></article>`).join(""):`<div class="empty">${peds.length?"No hay pedidos con ese estado.":"Todavía no hay pedidos. Cuando un cliente confirme su carrito aparecerá aquí."}</div>`}
+$("pf").addEventListener("change",drawPed);$("pref").addEventListener("click",loadPed);
+let pdel=null;
+$("plist").addEventListener("change",async e=>{const s=e.target.closest("[data-est]");if(!s)return;const {error}=await sb.from("pedidos").update({estado:s.value}).eq("id",s.dataset.est);
+  if(error){toast("No se pudo cambiar el estado");return}const o=peds.find(x=>x.id===s.dataset.est);if(o)o.estado=s.value;toast("Estado actualizado ✓");drawPed()});
+$("plist").addEventListener("click",async e=>{const b=e.target.closest("[data-pdel]");if(!b)return;
+  if(pdel!==b.dataset.pdel){pdel=b.dataset.pdel;b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{if(pdel===b.dataset.pdel){pdel=null;b.textContent="Borrar"}},4000);return}
+  const {error}=await sb.from("pedidos").delete().eq("id",pdel);pdel=null;if(error)toast("No se pudo borrar");else{toast("Pedido borrado");loadPed()}});
+async function loadRes(){$("rlist").innerHTML=`<div class="empty">Cargando reseñas...</div>`;
+  const {data,error}=await sb.from("resenas").select("*").order("aprobado",{ascending:true}).order("creado",{ascending:false}).limit(300);
+  if(error){$("rlist").innerHTML=`<div class="empty">No se pudieron cargar las reseñas.</div>`;return}ress=data||[];drawRes()}
+const pname=id=>{const r=rows.find(x=>x.id===id);return r?`${r.nombre} (${[r.marca,r.modelo].filter(Boolean).join(" ")})`:id.split("|").join(" · ")};
+function drawRes(){const pend=ress.filter(r=>!r.aprobado).length;$("bdRes").textContent=pend;$("bdRes").hidden=!pend;$("rcnt").textContent=`${ress.length} reseñas · ${pend} por aprobar`;
+  $("rlist").innerHTML=ress.length?ress.map(r=>`<article class="rvw"><div class="stars" aria-label="${r.estrellas} de 5">${"★".repeat(r.estrellas)}${"☆".repeat(5-r.estrellas)}</div><div class="meta"><b style="color:var(--ink)">${esc(r.nombre)}</b> sobre <b style="color:var(--ink)">${esc(pname(r.producto))}</b> · ${fdt(r.creado)} · <span class="st ${r.aprobado?"on":"off"}">${r.aprobado?"Publicada":"Por aprobar"}</span></div><p>${esc(r.texto)}</p>
+    <div class="acts" style="justify-content:flex-start"><button class="btn ${r.aprobado?"o":"r"}" data-rap="${esc(r.id)}">${r.aprobado?"Ocultar":"Aprobar y publicar"}</button><button class="btn o" data-rdel="${esc(r.id)}">Borrar</button></div></article>`).join(""):`<div class="empty">Todavía no hay reseñas. Los clientes con cuenta pueden opinar desde la página de cada producto.</div>`}
+$("rref").addEventListener("click",loadRes);
+let rdel=null;
+$("rlist").addEventListener("click",async e=>{const a=e.target.closest("[data-rap]");if(a){const r=ress.find(x=>x.id===a.dataset.rap);const {error}=await sb.from("resenas").update({aprobado:!r.aprobado}).eq("id",r.id);if(error){toast("No se pudo cambiar");return}r.aprobado=!r.aprobado;toast(r.aprobado?"Reseña publicada ✓":"Reseña oculta");drawRes();return}
+  const d=e.target.closest("[data-rdel]");if(!d)return;if(rdel!==d.dataset.rdel){rdel=d.dataset.rdel;d.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{if(rdel===d.dataset.rdel){rdel=null;d.textContent="Borrar"}},4000);return}
+  const {error}=await sb.from("resenas").delete().eq("id",rdel);rdel=null;if(error)toast("No se pudo borrar");else{toast("Reseña borrada");loadRes()}});
+/* contadores al entrar */
+const _load=load;load=async function(){await _load();if(C.ADMIN_EMAIL){sb.from("pedidos").select("id",{count:"exact",head:true}).eq("estado","nuevo").then(({count})=>{$("bdPed").textContent=count||0;$("bdPed").hidden=!count});sb.from("resenas").select("id",{count:"exact",head:true}).eq("aprobado",false).then(({count})=>{$("bdRes").textContent=count||0;$("bdRes").hidden=!count})}};
 session();
 }
 }
