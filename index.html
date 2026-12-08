@@ -32,7 +32,7 @@ header{position:sticky;top:0;z-index:20;background:#0c0c0eee;backdrop-filter:blu
 .lg{width:46px;height:46px;border:2px dashed #e3121b;border-radius:8px;display:grid;place-items:center;font:700 11px/1 "Barlow Condensed";text-align:center;color:#ff3b42}
 .logo b{font:700 24px/1 "Barlow Condensed";letter-spacing:.5px}
 .logo small{display:block;font-size:12px;color:#a3a3ad;font-weight:500}
-nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav{display:flex;gap:16px;margin-left:auto;flex-wrap:nowrap;white-space:nowrap}
 nav a{text-decoration:none;font-weight:600;color:#d0d0d6;padding:10px 0}
 nav a:hover{color:#ff3b42}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;border:0;font:700 17px/1 "Barlow Condensed";letter-spacing:.3px;text-decoration:none;cursor:pointer}
@@ -101,6 +101,7 @@ footer{background:#08080a;color:#a3a3ad;font-size:14px;padding:32px 0}
 .fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--wa);animation:pulse 2.2s infinite}
 @keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.5);opacity:0}}
 @media(prefers-reduced-motion:reduce){.fab::after{animation:none}html{scroll-behavior:auto}}
+@media(max-width:1180px){nav a[href="#ubicacion"],nav a[href="#carbono"]{display:none}}
 @media(max-width:860px){.col{grid-template-columns:minmax(0,1fr)}aside{display:none}aside.open{display:flex}.ftog{display:inline-flex}nav{display:none}}
 @media(max-width:700px){.hg,.lg2{grid-template-columns:minmax(0,1fr)}.hd .btn{display:none}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.pb h3{font-size:18px}}
 
@@ -272,6 +273,54 @@ nav+.qbtn{margin-left:0}
 .mb{display:none}
 @media(max-width:860px){.fd{grid-template-columns:minmax(0,1fr)}.fp{min-height:220px;order:-1}.fgd{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.finder{margin-top:-40px}.mb{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0c0c0ef2;border-top:1px solid #2a2a30}.mb .btn{justify-content:center;font-size:16px;padding:0 10px}.mb button.btn{color:#f2f2f4}.fab{display:none}.top{bottom:84px}body{padding-bottom:72px}.toast{bottom:88px}.qbtn{display:none}}
+
+/* ---- v6: competencia ---- */
+.rot{display:inline-block;color:#fff;border-bottom:3px solid var(--red);min-width:6ch;transition:opacity .3s,transform .3s}
+.rot.out{opacity:0;transform:translateY(-8px)}
+.build{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px;align-items:center}
+.bimg{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px #0009}
+.bimg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.bimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000a,transparent 30%);pointer-events:none}
+.hs{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:transparent;cursor:pointer;z-index:2}
+.hs::before{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 4px 14px #000a;transition:transform .2s}
+.hs::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid var(--red2);animation:ping 1.8s infinite}
+.hs.on::before{transform:scale(1.35);background:#fff;border-color:var(--red)}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.binfo{display:flex;flex-direction:column;gap:14px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;min-height:210px;animation:up .4s both}
+.bcard small{color:var(--red2);font-weight:700;text-transform:uppercase;font-size:13px}
+.bcard h3{font-size:30px;margin:6px 0 8px}
+.bcard p{color:var(--mut);margin:0 0 16px}
+.bcard .cta .btn{min-height:44px;font-size:16px}
+.blist{display:flex;flex-wrap:wrap;gap:8px}
+.garage{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(90deg,#1a0e10,var(--card));border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:14px 18px;margin-bottom:22px}
+.garage b{font:700 20px/1.1 "Barlow Condensed"}
+.garage small{display:block;color:var(--mut);font-size:13px;font-weight:600;text-transform:uppercase}
+.garage .sp{flex:1}
+.garage .chip{color:inherit}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.hw{position:relative;padding:24px 20px 20px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.hw svg{width:40px;height:40px;color:var(--red2);margin-bottom:10px}
+.hw h3{font-size:22px;margin-bottom:6px}.hw p{margin:0;color:var(--mut)}
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font:600 19px/1.3 "Barlow Condensed";position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:26px;color:var(--red2);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--mut);max-width:70ch}
+.qv{position:fixed;inset:0;z-index:65;display:grid;place-items:center;padding:16px}
+.qv[hidden]{display:none}
+.qvb{position:relative;width:min(900px,100%);max-height:92vh;overflow:auto;background:var(--bg2);border-radius:16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.qvb>img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.qvc{padding:26px;display:flex;flex-direction:column;gap:10px}
+.qvc h3{font-size:32px}.qvc .fit{color:var(--mut)}
+.qvc ul{margin:4px 0 8px;padding-left:18px;color:var(--mut)}
+.qvb .qx{position:absolute;top:10px;right:10px;background:#000a;color:#fff;border-color:#fff3}
+.ph{cursor:zoom-in}
+.mapf{width:100%;height:100%;border:0;display:block;filter:grayscale(.6) contrast(1.1)}
+@media(max-width:860px){.build{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}.qvb{grid-template-columns:minmax(0,1fr)}.qvb>img{min-height:220px;max-height:300px}}
 </style>
 </head>
 <body>
@@ -285,10 +334,9 @@ nav+.qbtn{margin-left:0}
     </a>
     <nav aria-label="Principal">
       <a href="#encuentra">Encuentra tu pieza</a>
-      <a href="#categorias">Categorías</a>
-      <a href="#catalogo">Catálogo</a>
+            <a href="#catalogo">Catálogo</a>
       <a href="#carbono">Fibra de carbono</a>
-      <a href="#servicios">Servicios</a>
+      <a href="#arma">Arma tu carro</a>
       <a href="#ubicacion">Ubicación</a>
     </nav>
     <button class="qbtn" id="qbtn" type="button" aria-label="Abrir mi cotización">Mi cotización <span id="qn">0</span></button>
@@ -302,7 +350,7 @@ nav+.qbtn{margin-left:0}
   <div class="wrap hg">
     <div>
       <span class="eye">Alta gama en fibra de carbono</span>
-      <h1>Fibra de <span class="hl" style="display:inline;font-size:1em;margin:0;color:var(--red2);text-transform:uppercase">carbono</span> para tu carro<span>Capós, baúles, spoilers, retrovisores y más, listos para instalar.</span></h1>
+      <h1>Fibra de <span class="hl" style="display:inline;font-size:1em;margin:0;color:var(--red2);text-transform:uppercase">carbono</span> para tu carro<span>Tu carro con <b class="rot" id="rot">capó</b> de carbono, listo para instalar.</span></h1>
       <p>Te ayudamos a encontrar la pieza exacta para tu marca y modelo. Escríbenos con el año de tu vehículo y te cotizamos al momento.</p>
       <div class="cta">
         <a class="btn w" href="https://wa.me/18299011696?text=Hola%2C%20quiero%20cotizar%20una%20pieza%20de%20carbono" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
@@ -365,6 +413,7 @@ nav+.qbtn{margin-left:0}
       <div><h2>Colección de carbono</h2><p>Precios según marca, modelo y año. Pide tu cotización por WhatsApp.</p></div>
       <button class="btn o ftog" id="ftog" aria-expanded="false" aria-controls="filters">Filtros</button>
     </div>
+    <div class="garage" id="garage" hidden></div>
     <div class="col">
       <aside id="filters" aria-label="Filtros">
         <div><h3>Buscar</h3><input type="search" id="q" placeholder="Ej. capó Civic"></div>
@@ -416,6 +465,19 @@ nav+.qbtn{margin-left:0}
   </div>
 </section>
 
+<section class="band" id="arma">
+  <div class="wrap">
+    <div class="sh rv"><div><h2>Arma tu carro en carbono</h2><p>Toca los puntos rojos y descubre qué piezas puedes cambiar.</p></div></div>
+    <div class="build">
+      <div class="bimg rv"><img src="img/g-gt3.jpg" alt="Deportivo con piezas de fibra de carbono" loading="lazy"><div id="hsp"></div></div>
+      <div class="binfo rv" style="--d:.1s">
+        <div class="bcard" id="bcard" aria-live="polite"></div>
+        <div class="blist" id="blist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="galeria">
   <div class="wrap">
     <div class="sh rv"><div><h2>Carbono que se nota</h2><p>Así lucen las piezas de carbono instaladas.</p></div>
@@ -430,6 +492,17 @@ nav+.qbtn{margin-left:0}
   </div>
 </section>
 
+<section class="band" id="comprar">
+  <div class="wrap">
+    <div class="sh rv"><div><h2>Comprar es fácil</h2></div></div>
+    <div class="how">
+      <div class="hw rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><h3>Elige tu pieza</h3><p>Usa “Encuentra tu pieza” o el catálogo y agrégala a tu cotización.</p></div>
+      <div class="hw rv" style="--d:.08s"><svg viewBox="0 0 32 32"><use href="#wa" style="fill:currentColor"/></svg><h3>Cotiza por WhatsApp</h3><p>Envíanos tu lista con un toque. Confirmamos precio, disponibilidad y compatibilidad.</p></div>
+      <div class="hw rv" style="--d:.16s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg><h3>Recibe o visítanos</h3><p>Coordina la entrega o pasa por la tienda en Av. Las Palmas #44, Herrera.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="servicios" style="background:var(--bg2);border-top:1px solid var(--line)">
   <div class="wrap">
     <div class="sh rv"><div><h2>¿Por qué con nosotros?</h2></div></div>
@@ -438,6 +511,20 @@ nav+.qbtn{margin-left:0}
       <div class="s rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 7l3-3 3 3-3 3M17 4v7a4 4 0 01-4 4H4"/></svg><h3>Asesoría de instalación</h3><p>Te orientamos sobre instalación, ajuste y acabado de cada pieza.</p></div>
       <div class="s rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Respuesta rápida</h3><p>Escríbenos por WhatsApp y recibe tu cotización sin vueltas.</p></div>
       <div class="s rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Tienda física</h3><p>Visítanos en Herrera y mira las piezas de cerca antes de comprar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="sh rv"><div><h2>Preguntas frecuentes</h2></div></div>
+    <div class="faq rv">
+      <details><summary>¿Cómo sé si la pieza le sirve a mi carro?</summary><p>Indícanos marca, modelo y año (el buscador “Encuentra tu pieza” lo arma por ti). Antes de vender confirmamos la compatibilidad contigo por WhatsApp.</p></details>
+      <details><summary>¿La fibra de carbono se pone amarilla con el sol?</summary><p>Una pieza de calidad lleva barniz con protección UV. Para conservar el brillo, lávala con jabón neutro y aplica cera con protección UV de vez en cuando.</p></details>
+      <details><summary>¿Qué diferencia hay entre twill, plain y forjado?</summary><p>Es el patrón del tejido: el twill se ve en diagonal, el plain en cuadrícula y el forjado tiene vetas tipo mármol. Puedes ver cómo luce cada uno en la vista previa del buscador.</p></details>
+      <details><summary>¿Brillante o mate?</summary><p>El brillante resalta el tejido y llama la atención. El mate da un look más discreto y deportivo. Ambos son carbono real; solo cambia el acabado del barniz.</p></details>
+      <details><summary>¿Ayudan con la instalación?</summary><p>Te orientamos sobre la instalación y el ajuste de cada pieza. Pregúntanos por WhatsApp por las opciones para tu vehículo.</p></details>
+      <details><summary>¿Puedo cotizar varias piezas a la vez?</summary><p>Sí. Agrega cada pieza con el botón + y envía toda tu lista en un solo mensaje desde “Mi cotización”.</p></details>
     </div>
   </div>
 </section>
@@ -456,7 +543,7 @@ nav+.qbtn{margin-left:0}
         <a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Av.+Las+Palmas+44,+Herrera,+Santo+Domingo+Oeste" target="_blank" rel="noopener">Cómo llegar</a>
       </div>
     </div>
-    <a class="map rv" style="--d:.15s" href="https://www.google.com/maps/search/?api=1&query=Av.+Las+Palmas+44,+Herrera,+Santo+Domingo+Oeste" target="_blank" rel="noopener" aria-label="Abrir en Google Maps">
+    <a class="map rv" id="map" style="--d:.15s" href="https://www.google.com/maps/search/?api=1&query=Av.+Las+Palmas+44,+Herrera,+Santo+Domingo+Oeste" target="_blank" rel="noopener" aria-label="Abrir en Google Maps">
       <svg viewBox="0 0 400 300" aria-hidden="true">
         <rect width="400" height="300" fill="#18181c"/>
         <g stroke="#26262c" stroke-width="14"><path d="M0 80H400M0 210H400M90 0V300M300 0V300"/></g>
@@ -495,6 +582,10 @@ nav+.qbtn{margin-left:0}
       <button class="lnk" id="qclr" type="button">Vaciar lista</button>
     </div>
   </aside>
+</div>
+<div class="qv" id="qv" hidden>
+  <div class="qbk" data-qclose></div>
+  <div class="qvb" role="dialog" aria-modal="true" aria-labelledby="qvt" id="qvb"></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="mb"><button class="btn o" id="mq" type="button">Cotización <span id="mqn">0</span></button><a class="btn w" href="https://wa.me/18299011696?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -559,7 +650,7 @@ function render(){
   $("cnt").textContent=L.length+(L.length===1?" producto":" productos");
   $("grid").innerHTML=L.length?L.map(({p,i})=>{
     const msg=encodeURIComponent(`Hola, quiero cotizar: ${p[0]} para ${p[2]} ${p[3]}`);
-    return `<article class="p rv in"><div class="ph">${(p[5]||IMG[p[1]])?`<img src="${p[5]||IMG[p[1]]}" alt="${esc(p[0])}" loading="lazy">`:art(p[1],"p"+i)}${p[4]?`<span class="tag">${esc(p[4])}</span>`:""}</div><div class="pb"><small>${esc(p[2])} · ${esc(TYPES[p[1]])}</small><h3>${esc(p[0])}</h3><span class="fit">${esc(p[3])}</span><span class="pr">Precio: consultar</span><div class="row"><a class="btn w" href="${WA+msg}" target="_blank" rel="noopener">Cotizar</a><button class="btn o add${inQ(p[0]+"|"+p[2]+" "+p[3])?" done":""}" type="button" data-add="${i}" aria-label="Agregar ${esc(p[0])} a mi cotización">${inQ(p[0]+"|"+p[2]+" "+p[3])?"✓":"+"}</button></div></div></article>`}).join("")
+    return `<article class="p rv in"><div class="ph" data-qv="${i}" role="button" tabindex="0" aria-label="Vista rápida de ${esc(p[0])}">${(p[5]||IMG[p[1]])?`<img src="${p[5]||IMG[p[1]]}" alt="${esc(p[0])}" loading="lazy">`:art(p[1],"p"+i)}${p[4]?`<span class="tag">${esc(p[4])}</span>`:""}</div><div class="pb"><small>${esc(p[2])} · ${esc(TYPES[p[1]])}</small><h3>${esc(p[0])}</h3><span class="fit">${esc(p[3])}</span><span class="pr">Precio: consultar</span><div class="row"><a class="btn w" href="${WA+msg}" target="_blank" rel="noopener">Cotizar</a><button class="btn o add${inQ(p[0]+"|"+p[2]+" "+p[3])?" done":""}" type="button" data-add="${i}" aria-label="Agregar ${esc(p[0])} a mi cotización">${inQ(p[0]+"|"+p[2]+" "+p[3])?"✓":"+"}</button></div></div></article>`}).join("")
   :`<div class="empty">No hay piezas con esos filtros. <a href="${WA}${encodeURIComponent("Hola, busco una pieza que no vi en el catálogo")}" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>, la conseguimos.</div>`;
   document.querySelectorAll(".cat").forEach(c=>c.classList.toggle("on",st.type.size===1&&st.type.has(c.dataset.t)));
   document.querySelectorAll('#filters input[type=checkbox]').forEach(c=>c.checked=st[c.name].has(c.value));
@@ -622,6 +713,44 @@ $("qbtn").addEventListener("click",openQ);$("mq").addEventListener("click",openQ
 qd.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeQ()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!qd.hidden)closeQ()});
 fUpd();renderQ();
+/* ---- v6 ---- */
+const DESC={capo:"Reduce peso en la parte delantera y le da al carro un look de competencia.",baul:"Tapa de baúl liviana que mantiene el ajuste original de fábrica.",spoiler:"Agrega carga aerodinámica y estilo deportivo a la parte trasera.",retro:"Cubiertas que se colocan sobre los retrovisores originales para un detalle premium.",escape:"Puntas, difusores y labios que completan el look agresivo.",guard:"Paneles y guardalodos que aligeran y ventilan la carrocería.",motor:"Piezas para el compartimiento del motor que se ven tan bien como funcionan.",interior:"Detalles en carbono para consola, volante y paneles interiores."};
+const HS=[{t:"capo",x:60,y:58,n:"Capó en carbono"},{t:"guard",x:42,y:30,n:"Techo en carbono"},{t:"retro",x:11,y:41,n:"Retrovisores"},{t:"spoiler",x:22,y:27,n:"Alerón trasero"},{t:"guard",x:21,y:52,n:"Tomas laterales"},{t:"escape",x:64,y:82,n:"Labio y splitter"}];
+let hsel=0;
+$("hsp").innerHTML=HS.map((s,i)=>`<button class="hs" type="button" style="left:${s.x}%;top:${s.y}%" data-h="${i}" aria-label="${esc(s.n)}"></button>`).join("");
+$("blist").innerHTML=HS.map((s,i)=>`<button class="chip" type="button" data-h="${i}">${esc(s.n)}</button>`).join("");
+function showH(i){hsel=i;const s=HS[i],c=P.filter(p=>p[1]===s.t).length;
+  $("bcard").innerHTML=`<small>${esc(TYPES[s.t])}</small><h3>${esc(s.n)}</h3><p>${esc(DESC[s.t])} Tenemos ${c} ${c===1?"opción":"opciones"} en el catálogo.</p><div class="cta"><button class="btn r" type="button" data-see="${s.t}">Ver piezas</button><a class="btn w" target="_blank" rel="noopener" href="${WA+encodeURIComponent("Hola, me interesa: "+s.n+" en fibra de carbono. ¿Qué opciones tienen para mi vehículo?")}">Preguntar por WhatsApp</a></div>`;
+  $("bcard").style.animation="none";void $("bcard").offsetWidth;$("bcard").style.animation="";
+  document.querySelectorAll("[data-h]").forEach(b=>b.classList.toggle("on",+b.dataset.h===i));}
+document.querySelector("#arma").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(b)showH(+b.dataset.h);const s=e.target.closest("[data-see]");if(s){st.type=new Set([s.dataset.see]);st.make.clear();render();$("catalogo").scrollIntoView()}});
+showH(0);
+let auto=setInterval(()=>showH((hsel+1)%HS.length),5000);
+document.querySelector("#arma").addEventListener("pointerdown",()=>clearInterval(auto),{once:true});
+/* palabra rotativa */
+const W=["capó","spoiler","retrovisor","difusor","alerón","interior"];let wi=0;
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{const r=$("rot");r.classList.add("out");setTimeout(()=>{wi=(wi+1)%W.length;r.textContent=W[wi];r.classList.remove("out")},300)},2400);
+/* mi garaje */
+function garage(){const c=store.get("alx_car",null),g=$("garage");if(!c||!c.mk||c.mk==="Otra marca"){g.hidden=true;return}
+  const on=st.make.size===1&&st.make.has(c.mk);g.hidden=false;
+  g.innerHTML=`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17h14M3 13l2-6h14l2 6v5H3z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg><div><small>Mi garaje</small><b>${esc(c.mk+" "+c.md+" "+c.yr)}</b></div><span class="sp"></span>${MARCAS.includes(c.mk)?`<button class="chip${on?" on":""}" type="button" id="gOnly">${on?"Mostrando solo "+esc(c.mk):"Ver solo piezas "+esc(c.mk)}</button>`:""}<a class="chip" href="#encuentra" style="display:inline-flex;align-items:center;text-decoration:none">Cambiar vehículo</a>`;}
+$("garage").addEventListener("click",e=>{if(!e.target.closest("#gOnly"))return;const mk=store.get("alx_car",{}).mk;if(st.make.size===1&&st.make.has(mk))st.make.clear();else st.make=new Set([mk]);render()});
+const _render=render;render=function(){_render();garage()};
+["fMake","fModel","fYear"].forEach(id=>$(id).addEventListener("change",garage));
+/* vista rápida */
+const qv=$("qv");let qvLast=null;
+function openQV(i){const p=P[i];qvLast=document.activeElement;const img=p[5]||IMG[p[1]];const key=p[0]+"|"+p[2]+" "+p[3];
+  $("qvb").innerHTML=`<img src="${img}" alt="${esc(p[0])}"><div class="qvc"><small style="color:var(--red2);font-weight:700;text-transform:uppercase;font-size:13px">${esc(p[2])} · ${esc(TYPES[p[1]])}</small><h3 id="qvt">${esc(p[0])}</h3><span class="fit">Compatible: ${esc(p[2])} ${esc(p[3])}</span><p style="margin:0;color:var(--mut)">${esc(DESC[p[1]])}</p><ul><li>Fibra de carbono real</li><li>Acabado twill, plain o forjado; brillante o mate</li><li>Compatibilidad confirmada antes de vender</li></ul><span class="pr" style="font:700 20px 'Barlow Condensed';color:var(--red2)">Precio: consultar</span><div class="cta"><a class="btn w" target="_blank" rel="noopener" href="${WA+encodeURIComponent("Hola, quiero cotizar: "+p[0]+" para "+p[2]+" "+p[3])}">Cotizar por WhatsApp</a><button class="btn o" type="button" id="qvAdd">${inQ(key)?"✓ En tu lista":"+ Agregar a mi lista"}</button></div></div><button class="qx" type="button" data-qclose aria-label="Cerrar">×</button>`;
+  qv.hidden=false;qv.querySelector(".qx").focus();
+  $("qvAdd").addEventListener("click",()=>{addQ({n:p[0],v:p[2]+" "+p[3]});$("qvAdd").textContent="✓ En tu lista"});}
+const closeQV=()=>{qv.hidden=true;qvLast&&qvLast.focus&&qvLast.focus()};
+$("grid").addEventListener("click",e=>{const d=e.target.closest("[data-qv]");if(d)openQV(+d.dataset.qv)});
+$("grid").addEventListener("keydown",e=>{const d=e.target.closest("[data-qv]");if(d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openQV(+d.dataset.qv)}});
+qv.addEventListener("click",e=>{if(e.target.closest("[data-qclose]"))closeQV()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!qv.hidden)closeQV()});
+/* mapa real en el sitio publicado */
+if(/github\.io$/.test(location.hostname)){const m=$("map");m.outerHTML='<div class="map"><iframe class="mapf" title="Mapa: Av. Las Palmas #44, Herrera" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+Las+Palmas+44,+Herrera,+Santo+Domingo+Oeste&output=embed"></iframe></div>'}
+render();
 $("yr").textContent=new Date().getFullYear();
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
