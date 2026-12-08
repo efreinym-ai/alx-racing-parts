@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel ALX Racing Parts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0e;--bg2:#141417;--card:#1a1a1e;--line:#2a2a30;--ink:#f2f2f4;--mut:#a3a3ad;--red:#e8262b;--red2:#ff4146;--ok:#25d366}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;margin:0;line-height:1.1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:#08080a;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.hd b{font:700 22px "Barlow Condensed";letter-spacing:.5px}.hd b span{color:var(--red2)}
+.hd .sp{flex:1}.hd small{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:0;font:700 16px "Barlow Condensed";cursor:pointer;text-decoration:none}
+.btn.r{background:var(--red);color:#fff}.btn.r:hover{background:var(--red2)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid #3a3a43}.btn.o:hover{border-color:var(--red)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red2);outline-offset:2px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}
+input,select,textarea{font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border-radius:8px;border:1px solid #33333b;background:#0c0c0e;color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+.login{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:30px 16px;background:radial-gradient(ellipse at 50% 0%,#2a1014,transparent 60%)}
+.lbox{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.lbox h1{font-size:34px;text-transform:uppercase}
+.lbox p{margin:0;color:var(--mut)}
+.msg{padding:10px 12px;border-radius:8px;font-size:15px}
+.msg.e{background:#3a1215;color:#ffb3b5}.msg.k{background:#0f2e1c;color:#a6f0c1}
+.setup{max-width:760px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.setup ol{color:var(--mut)}.setup code{background:#0c0c0e;padding:2px 6px;border-radius:4px;color:var(--ink)}
+.app{padding:28px 0 60px}
+.top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:38px;text-transform:uppercase}
+.top p{margin:4px 0 0;color:var(--mut)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.bar input{max-width:320px}
+table{width:100%;border-collapse:collapse;background:var(--bg2);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mut);text-transform:uppercase;font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+td img{width:64px;height:48px;object-fit:cover;border-radius:6px;display:block;background:#222}
+.st{display:inline-block;padding:3px 10px;border-radius:12px;font-size:13px;font-weight:600}
+.st.on{background:#0f2e1c;color:#7ee2a5}.st.off{background:#2a2a30;color:var(--mut)}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.acts button{min-height:40px;padding:0 12px;font-size:15px}
+.empty{padding:40px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px}
+.dlg{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#000b}
+.dlg[hidden]{display:none}
+.form{width:min(760px,100%);max-height:94vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form h2{grid-column:1/-1;font-size:28px;text-transform:uppercase}
+.full{grid-column:1/-1}
+.drop{grid-column:1/-1;display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;border:2px dashed #3a3a43;border-radius:12px;padding:14px;cursor:pointer}
+.drop:hover,.drop.ov{border-color:var(--red)}
+.drop .pv{aspect-ratio:4/3;border-radius:8px;background:#0c0c0e center/cover no-repeat;display:grid;place-items:center;color:var(--mut);font-size:13px;text-align:center}
+.drop p{margin:0;color:var(--mut)}.drop b{color:var(--ink)}
+.chk{flex-direction:row;align-items:center;gap:10px;color:var(--ink)}.chk input{width:22px;min-height:22px;accent-color:var(--red)}
+.fa{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#f2f2f4;color:#111;padding:12px 18px;border-radius:10px;font-weight:600;transition:transform .3s;z-index:30}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:700px){.form{grid-template-columns:minmax(0,1fr)}.drop{grid-template-columns:minmax(0,1fr)}
+ thead{display:none}tr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 12px;padding:12px;border-bottom:1px solid var(--line)}td{border:0;padding:0}td:first-child{grid-row:span 4}td.n{text-align:left}.acts{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd"><b>ALX <span>RACING PARTS</span></b><small>Panel de productos</small><span class="sp"></span><span id="who" style="color:var(--mut);font-size:14px"></span><button class="btn o" id="out" hidden>Cerrar sesión</button><a class="btn o" href="./">Ver tienda</a></div></header>
+
+<div id="setup" class="setup" hidden>
+  <h2 style="font-size:28px">Falta conectar la base de datos</h2>
+  <p style="color:var(--mut)">Este panel funciona con Supabase (gratis). Para activarlo:</p>
+  <ol>
+    <li>Crea un proyecto en supabase.com.</li>
+    <li>En <b>SQL Editor</b>, ejecuta el archivo <code>supabase-setup.sql</code> (cambiando el correo del cliente).</li>
+    <li>En <b>Authentication &gt; Users</b>, crea el usuario del cliente con su correo y una contraseña.</li>
+    <li>Copia la <b>Project URL</b> y la <b>anon public key</b> en <code>config.js</code>.</li>
+  </ol>
+</div>
+
+<section class="login" id="login" hidden>
+  <form class="lbox" id="lform">
+    <h1>Iniciar sesión</h1>
+    <p>Entra con el correo del negocio para administrar los productos de la tienda.</p>
+    <label>Correo<input type="email" id="em" autocomplete="username" required></label>
+    <label>Contraseña<input type="password" id="pw" autocomplete="current-password" required></label>
+    <div id="lmsg"></div>
+    <button class="btn r" id="lbtn" type="submit">Entrar</button>
+    <button class="btn o" id="forgot" type="button">Olvidé mi contraseña</button>
+  </form>
+</section>
+
+<main class="app wrap" id="app" hidden>
+  <div class="top"><div><h1>Mis productos</h1><p id="cnt"></p></div><button class="btn r" id="new">+ Nuevo producto</button></div>
+  <div class="bar"><input type="search" id="q" placeholder="Buscar producto"></div>
+  <div id="list"></div>
+</main>
+
+<div class="dlg" id="dlg" hidden>
+  <form class="form" id="pform">
+    <h2 id="ftitle">Nuevo producto</h2>
+    <label class="drop" id="drop" for="file">
+      <span class="pv" id="pv">Sin foto</span>
+      <span><b>Foto del producto</b><p>Toca para elegir una foto o arrástrala aquí. Se optimiza sola para la web.</p></span>
+      <input type="file" id="file" accept="image/*" hidden>
+    </label>
+    <label class="full">Nombre del producto<input id="f_nombre" required maxlength="120" placeholder="Ej. Capó estilo OEM en carbono"></label>
+    <label>Tipo de pieza<select id="f_tipo"></select></label>
+    <label>Precio (RD$)<input id="f_precio" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Vacío = Precio: consultar"></label>
+    <label>Marca<input id="f_marca" maxlength="40" placeholder="Ej. Honda" list="marcas"></label>
+    <label>Modelo y años<input id="f_modelo" maxlength="80" placeholder="Ej. Civic 2016–2021"></label>
+    <label class="full">Descripción<textarea id="f_desc" maxlength="1200" placeholder="Material, acabado, qué incluye, compatibilidad..."></textarea></label>
+    <label>Etiqueta<select id="f_etq"><option value="">Ninguna</option><option>Nuevo</option><option>Popular</option><option>Oferta</option><option>Agotado</option></select></label>
+    <label>Orden (menor sale primero)<input id="f_orden" type="number" step="1" value="0"></label>
+    <label class="chk full"><input type="checkbox" id="f_activo" checked> Visible en la tienda</label>
+    <div class="full" id="fmsg"></div>
+    <div class="fa"><button class="btn o" type="button" id="cancel">Cancelar</button><button class="btn r" type="submit" id="save">Guardar producto</button></div>
+  </form>
+</div>
+<datalist id="marcas"><option>Honda</option><option>Toyota</option><option>Hyundai</option><option>Kia</option><option>Nissan</option><option>Subaru</option><option>Mazda</option><option>Mitsubishi</option><option>Ford</option><option>BMW</option><option>Mercedes-Benz</option><option>Jeep</option><option>Lexus</option><option>Universal</option></datalist>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const TYPES={capo:"Capós",baul:"Baúles",spoiler:"Spoilers y alerones",retro:"Retrovisores",escape:"Escapes y difusores",guard:"Paneles y guardalodos",motor:"Admisión y motor",interior:"Interior"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const C=window.ALX_CONFIG||{};
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2400)};
+const msg=(el,t,ok)=>{$(el).innerHTML=t?`<div class="msg ${ok?"k":"e"}">${esc(t)}</div>`:""};
+$("f_tipo").innerHTML=Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY||!window.supabase){$("setup").hidden=false}else{
+const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
+let rows=[],edit=null,blob=null;
+async function session(){
+  const {data}=await sb.auth.getSession();const u=data.session&&data.session.user;
+  if(u){$("login").hidden=true;$("app").hidden=false;$("out").hidden=false;$("who").textContent=u.email;
+    if(C.ADMIN_EMAIL&&u.email.toLowerCase()!==C.ADMIN_EMAIL.toLowerCase()){$("list").innerHTML=`<div class="empty">Esta cuenta no tiene permiso para administrar la tienda.</div>`;return}
+    load()}
+  else{$("login").hidden=false;$("app").hidden=true;$("out").hidden=true;$("who").textContent=""}
+}
+$("lform").addEventListener("submit",async e=>{e.preventDefault();$("lbtn").disabled=true;msg("lmsg","");
+  const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+  $("lbtn").disabled=false;if(error){msg("lmsg","Correo o contraseña incorrectos.");return}session()});
+$("forgot").addEventListener("click",async()=>{const em=$("em").value.trim();if(!em){msg("lmsg","Escribe tu correo arriba y vuelve a tocar “Olvidé mi contraseña”.");return}
+  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split("#")[0]});
+  msg("lmsg",error?"No se pudo enviar el correo. Intenta más tarde.":"Te enviamos un correo para cambiar la contraseña.",!error)});
+sb.auth.onAuthStateChange(async(ev)=>{if(ev==="PASSWORD_RECOVERY"){
+  $("login").hidden=false;$("lform").innerHTML=`<h1>Nueva contraseña</h1><label>Nueva contraseña<input type="password" id="np" minlength="8" required autocomplete="new-password"></label><div id="lmsg"></div><button class="btn r" type="submit">Guardar contraseña</button>`;
+  $("lform").onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$("np").value});if(error)msg("lmsg","No se pudo cambiar: "+error.message);else{toast("Contraseña actualizada");location.hash="";location.reload()}}}});
+$("out").addEventListener("click",async()=>{await sb.auth.signOut();session()});
+async function load(){$("list").innerHTML=`<div class="empty">Cargando productos...</div>`;
+  const {data,error}=await sb.from("productos").select("*").order("orden",{ascending:true}).order("creado",{ascending:false});
+  if(error){$("list").innerHTML=`<div class="empty">No se pudieron cargar los productos.</div>`;return}
+  rows=data||[];draw()}
+function money(v){return v==null||v===""?"Consultar":"RD$ "+Number(v).toLocaleString("es-DO",{maximumFractionDigits:2})}
+function draw(){const q=$("q").value.trim().toLowerCase();
+  const L=rows.filter(r=>!q||[r.nombre,r.marca,r.modelo,TYPES[r.tipo]].join(" ").toLowerCase().includes(q));
+  $("cnt").textContent=`${rows.length} productos · ${rows.filter(r=>r.activo).length} visibles en la tienda`;
+  $("list").innerHTML=L.length?`<table><thead><tr><th>Foto</th><th>Producto</th><th>Tipo</th><th class="n">Precio</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(r=>`<tr><td>${r.imagen_url?`<img src="${esc(r.imagen_url)}" alt="">`:`<img alt="">`}</td><td><b>${esc(r.nombre)}</b><br><small style="color:var(--mut)">${esc([r.marca,r.modelo].filter(Boolean).join(" · "))}</small></td><td>${esc(TYPES[r.tipo]||r.tipo)}</td><td class="n">${esc(money(r.precio))}</td><td><span class="st ${r.activo?"on":"off"}">${r.activo?"Visible":"Oculto"}</span></td><td><div class="acts"><button class="btn o" data-e="${esc(r.id)}">Editar</button><button class="btn o" data-v="${esc(r.id)}">${r.activo?"Ocultar":"Mostrar"}</button><button class="btn o" data-d="${esc(r.id)}">Borrar</button></div></td></tr>`).join("")}</tbody></table>`
+  :`<div class="empty">${rows.length?"Ningún producto coincide con la búsqueda.":"Todavía no hay productos. Toca “+ Nuevo producto” para subir el primero."}</div>`}
+$("q").addEventListener("input",draw);
+function openForm(r){edit=r||null;blob=null;msg("fmsg","");$("ftitle").textContent=r?"Editar producto":"Nuevo producto";
+  $("f_nombre").value=r?r.nombre:"";$("f_tipo").value=r?r.tipo:"capo";$("f_precio").value=r&&r.precio!=null?r.precio:"";
+  $("f_marca").value=r?r.marca||"":"";$("f_modelo").value=r?r.modelo||"":"";$("f_desc").value=r?r.descripcion||"":"";
+  $("f_etq").value=r?r.etiqueta||"":"";$("f_orden").value=r?r.orden||0:0;$("f_activo").checked=r?!!r.activo:true;
+  const pv=$("pv");if(r&&r.imagen_url){pv.style.backgroundImage=`url("${r.imagen_url.replace(/"/g,"%22")}")`;pv.textContent=""}else{pv.style.backgroundImage="";pv.textContent="Sin foto"}
+  $("dlg").hidden=false;$("f_nombre").focus()}
+$("new").addEventListener("click",()=>openForm());
+$("cancel").addEventListener("click",()=>$("dlg").hidden=true);
+addEventListener("keydown",e=>{if(e.key==="Escape")$("dlg").hidden=true});
+function resize(file){return new Promise((ok,ko)=>{const img=new Image();img.onload=()=>{const M=1400,s=Math.min(1,M/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko(),"image/jpeg",.82);URL.revokeObjectURL(img.src)};img.onerror=ko;img.src=URL.createObjectURL(file)})}
+async function pick(file){if(!file||!file.type.startsWith("image/")){toast("Elige un archivo de imagen");return}
+  try{blob=await resize(file);const pv=$("pv");pv.style.backgroundImage=`url(${URL.createObjectURL(blob)})`;pv.textContent=""}catch(e){toast("No se pudo leer la imagen")}}
+$("file").addEventListener("change",e=>pick(e.target.files[0]));
+const dr=$("drop");["dragover","dragenter"].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.add("ov")}));
+["dragleave","drop"].forEach(t=>dr.addEventListener(t,()=>dr.classList.remove("ov")));
+dr.addEventListener("drop",e=>{e.preventDefault();pick(e.dataTransfer.files[0])});
+$("pform").addEventListener("submit",async e=>{e.preventDefault();$("save").disabled=true;msg("fmsg","Guardando...",true);
+  try{let url=edit?edit.imagen_url:null;
+    if(blob){const path=`p/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+      const up=await sb.storage.from("productos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"31536000"});if(up.error)throw up.error;
+      url=sb.storage.from("productos").getPublicUrl(path).data.publicUrl}
+    const pr=$("f_precio").value.trim();
+    const row={nombre:$("f_nombre").value.trim(),tipo:$("f_tipo").value,precio:pr===""?null:Number(pr),marca:$("f_marca").value.trim()||null,modelo:$("f_modelo").value.trim()||null,descripcion:$("f_desc").value.trim()||null,etiqueta:$("f_etq").value||null,orden:Number($("f_orden").value)||0,activo:$("f_activo").checked,imagen_url:url};
+    const r=edit?await sb.from("productos").update(row).eq("id",edit.id):await sb.from("productos").insert(row);
+    if(r.error)throw r.error;$("dlg").hidden=true;toast(edit?"Producto actualizado ✓":"Producto publicado ✓");load()}
+  catch(err){msg("fmsg","No se pudo guardar: "+(err.message||"error"))}
+  $("save").disabled=false});
+let delId=null;
+$("list").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.e)openForm(rows.find(r=>r.id===b.dataset.e));
+  if(b.dataset.v){const r=rows.find(x=>x.id===b.dataset.v);const {error}=await sb.from("productos").update({activo:!r.activo}).eq("id",r.id);if(error)toast("No se pudo cambiar");else{toast(r.activo?"Producto oculto":"Producto visible");load()}}
+  if(b.dataset.d){if(delId!==b.dataset.d){delId=b.dataset.d;b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{if(delId===b.dataset.d){delId=null;b.textContent="Borrar"}},4000);return}
+    const {error}=await sb.from("productos").delete().eq("id",delId);delId=null;if(error)toast("No se pudo borrar");else{toast("Producto borrado");load()}}});
+session();
+}
+}
+</script>
+</body>
+</html>

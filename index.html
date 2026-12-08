@@ -426,7 +426,7 @@ nav+.qbtn{margin-left:0}
           <label>Ordenar <select id="sort"><option value="dest">Destacados</option><option value="az">Nombre A–Z</option><option value="za">Nombre Z–A</option></select></label>
         </div>
         <div class="grid" id="grid"></div>
-        <p class="note">Catálogo de muestra: se reemplaza con los productos reales del cliente.</p>
+        <p class="note" id="cnote">Catálogo de muestra: se reemplaza con los productos reales del cliente.</p>
       </div>
     </div>
   </div>
@@ -566,7 +566,7 @@ nav+.qbtn{margin-left:0}
       <div>WhatsApp: <a href="https://wa.me/18299011696" target="_blank" rel="noopener">829-901-1696</a></div>
     </div>
     <p class="cred">Fotos: Unsplash (E. Norman, Jasper Garratt, Lewis Teale, Caleb Walley, Nazariy Kovalov, Franco Debartolo, Thomas de Giorgio, Nick Thomas, Bernd Dittrich, Maxim Hopman, Philip Blank).</p>
-    <p class="note">© <span id="yr"></span> ALX Racing Parts. Todos los derechos reservados.</p>
+    <p class="note"><a href="admin.html" style="color:#7a7a84">Acceso administrador</a> · © <span id="yr"></span> ALX Racing Parts. Todos los derechos reservados.</p>
   </div>
 </footer>
 
@@ -599,6 +599,7 @@ nav+.qbtn{margin-left:0}
   <symbol id="wa" viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 000-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.3 14.3 0 005.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.4z"/></symbol>
 </svg>
 
+<script src="config.js"></script>
 <script>
 {
 const WA="https://wa.me/18299011696?text=";
@@ -624,6 +625,7 @@ const P=[
 ["Consola central en carbono","interior","Toyota","Camry 2018–2024",""],
 ["Volante con detalles de carbono","interior","Honda","Civic 2016–2021","Nuevo","img/volante.jpg"]
 ];
+const price=p=>p[7]!=null&&p[7]!==""?"RD$ "+Number(p[7]).toLocaleString("es-DO",{maximumFractionDigits:2}):"Precio: consultar";
 const MARCAS=[...new Set(P.map(p=>p[2]))].sort();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SH={
@@ -650,7 +652,7 @@ function render(){
   $("cnt").textContent=L.length+(L.length===1?" producto":" productos");
   $("grid").innerHTML=L.length?L.map(({p,i})=>{
     const msg=encodeURIComponent(`Hola, quiero cotizar: ${p[0]} para ${p[2]} ${p[3]}`);
-    return `<article class="p rv in"><div class="ph" data-qv="${i}" role="button" tabindex="0" aria-label="Vista rápida de ${esc(p[0])}">${(p[5]||IMG[p[1]])?`<img src="${p[5]||IMG[p[1]]}" alt="${esc(p[0])}" loading="lazy">`:art(p[1],"p"+i)}${p[4]?`<span class="tag">${esc(p[4])}</span>`:""}</div><div class="pb"><small>${esc(p[2])} · ${esc(TYPES[p[1]])}</small><h3>${esc(p[0])}</h3><span class="fit">${esc(p[3])}</span><span class="pr">Precio: consultar</span><div class="row"><a class="btn w" href="${WA+msg}" target="_blank" rel="noopener">Cotizar</a><button class="btn o add${inQ(p[0]+"|"+p[2]+" "+p[3])?" done":""}" type="button" data-add="${i}" aria-label="Agregar ${esc(p[0])} a mi cotización">${inQ(p[0]+"|"+p[2]+" "+p[3])?"✓":"+"}</button></div></div></article>`}).join("")
+    return `<article class="p rv in"><div class="ph" data-qv="${i}" role="button" tabindex="0" aria-label="Vista rápida de ${esc(p[0])}">${(p[5]||IMG[p[1]])?`<img src="${p[5]||IMG[p[1]]}" alt="${esc(p[0])}" loading="lazy">`:art(p[1],"p"+i)}${p[4]?`<span class="tag">${esc(p[4])}</span>`:""}</div><div class="pb"><small>${esc(p[2])} · ${esc(TYPES[p[1]])}</small><h3>${esc(p[0])}</h3><span class="fit">${esc(p[3])}</span><span class="pr">${esc(price(p))}</span><div class="row"><a class="btn w" href="${WA+msg}" target="_blank" rel="noopener">Cotizar</a><button class="btn o add${inQ(p[0]+"|"+p[2]+" "+p[3])?" done":""}" type="button" data-add="${i}" aria-label="Agregar ${esc(p[0])} a mi cotización">${inQ(p[0]+"|"+p[2]+" "+p[3])?"✓":"+"}</button></div></div></article>`}).join("")
   :`<div class="empty">No hay piezas con esos filtros. <a href="${WA}${encodeURIComponent("Hola, busco una pieza que no vi en el catálogo")}" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>, la conseguimos.</div>`;
   document.querySelectorAll(".cat").forEach(c=>c.classList.toggle("on",st.type.size===1&&st.type.has(c.dataset.t)));
   document.querySelectorAll('#filters input[type=checkbox]').forEach(c=>c.checked=st[c.name].has(c.value));
@@ -740,7 +742,7 @@ const _render=render;render=function(){_render();garage()};
 /* vista rápida */
 const qv=$("qv");let qvLast=null;
 function openQV(i){const p=P[i];qvLast=document.activeElement;const img=p[5]||IMG[p[1]];const key=p[0]+"|"+p[2]+" "+p[3];
-  $("qvb").innerHTML=`<img src="${img}" alt="${esc(p[0])}"><div class="qvc"><small style="color:var(--red2);font-weight:700;text-transform:uppercase;font-size:13px">${esc(p[2])} · ${esc(TYPES[p[1]])}</small><h3 id="qvt">${esc(p[0])}</h3><span class="fit">Compatible: ${esc(p[2])} ${esc(p[3])}</span><p style="margin:0;color:var(--mut)">${esc(DESC[p[1]])}</p><ul><li>Fibra de carbono real</li><li>Acabado twill, plain o forjado; brillante o mate</li><li>Compatibilidad confirmada antes de vender</li></ul><span class="pr" style="font:700 20px 'Barlow Condensed';color:var(--red2)">Precio: consultar</span><div class="cta"><a class="btn w" target="_blank" rel="noopener" href="${WA+encodeURIComponent("Hola, quiero cotizar: "+p[0]+" para "+p[2]+" "+p[3])}">Cotizar por WhatsApp</a><button class="btn o" type="button" id="qvAdd">${inQ(key)?"✓ En tu lista":"+ Agregar a mi lista"}</button></div></div><button class="qx" type="button" data-qclose aria-label="Cerrar">×</button>`;
+  $("qvb").innerHTML=`<img src="${img}" alt="${esc(p[0])}"><div class="qvc"><small style="color:var(--red2);font-weight:700;text-transform:uppercase;font-size:13px">${esc(p[2])} · ${esc(TYPES[p[1]])}</small><h3 id="qvt">${esc(p[0])}</h3><span class="fit">Compatible: ${esc(p[2])} ${esc(p[3])}</span><p style="margin:0;color:var(--mut)">${esc(p[6]||DESC[p[1]])}</p><ul><li>Fibra de carbono real</li><li>Acabado twill, plain o forjado; brillante o mate</li><li>Compatibilidad confirmada antes de vender</li></ul><span class="pr" style="font:700 20px 'Barlow Condensed';color:var(--red2)">${esc(price(p))}</span><div class="cta"><a class="btn w" target="_blank" rel="noopener" href="${WA+encodeURIComponent("Hola, quiero cotizar: "+p[0]+" para "+p[2]+" "+p[3])}">Cotizar por WhatsApp</a><button class="btn o" type="button" id="qvAdd">${inQ(key)?"✓ En tu lista":"+ Agregar a mi lista"}</button></div></div><button class="qx" type="button" data-qclose aria-label="Cerrar">×</button>`;
   qv.hidden=false;qv.querySelector(".qx").focus();
   $("qvAdd").addEventListener("click",()=>{addQ({n:p[0],v:p[2]+" "+p[3]});$("qvAdd").textContent="✓ En tu lista"});}
 const closeQV=()=>{qv.hidden=true;qvLast&&qvLast.focus&&qvLast.focus()};
@@ -748,6 +750,25 @@ $("grid").addEventListener("click",e=>{const d=e.target.closest("[data-qv]");if(
 $("grid").addEventListener("keydown",e=>{const d=e.target.closest("[data-qv]");if(d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openQV(+d.dataset.qv)}});
 qv.addEventListener("click",e=>{if(e.target.closest("[data-qclose]"))closeQV()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!qv.hidden)closeQV()});
+
+/* ---- v7: productos del cliente desde Supabase ---- */
+function buildFilters(){
+  MARCAS.length=0;MARCAS.push(...[...new Set(P.map(p=>p[2]).filter(Boolean))].sort());
+  $("ft").innerHTML=Object.entries(TYPES).map(([k,v])=>box("type",k,v,P.filter(p=>p[1]===k).length)).join("");
+  $("fm").innerHTML=MARCAS.map(m=>box("make",esc(m),esc(m),P.filter(p=>p[2]===m).length)).join("");
+  document.querySelectorAll(".cat").forEach(c=>{const s=c.querySelector(".ct span");if(s)s.textContent=P.filter(p=>p[1]===c.dataset.t).length+" piezas"});
+}
+(function(){
+  const C=window.ALX_CONFIG||{};if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY)return;
+  fetch(C.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/productos?select=*&activo=eq.true&order=orden.asc,creado.desc",{headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:"Bearer "+C.SUPABASE_ANON_KEY}})
+  .then(r=>r.ok?r.json():Promise.reject(r.status)).then(rows=>{
+    if(!Array.isArray(rows)||!rows.length)return;
+    P.length=0;
+    rows.forEach(r=>{const t=TYPES[r.tipo]?r.tipo:"guard";P.push([String(r.nombre||""),t,String(r.marca||"Universal"),String(r.modelo||""),String(r.etiqueta||""),r.imagen_url?String(r.imagen_url):"",String(r.descripcion||""),r.precio])});
+    st.type.clear();st.make.clear();buildFilters();render();
+    const n=$("cnote");if(n)n.remove();
+  }).catch(()=>{});
+})();
 /* mapa real en el sitio publicado */
 if(/github\.io$/.test(location.hostname)){const m=$("map");m.outerHTML='<div class="map"><iframe class="mapf" title="Mapa: Av. Las Palmas #44, Herrera" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+Las+Palmas+44,+Herrera,+Santo+Domingo+Oeste&output=embed"></iframe></div>'}
 render();
